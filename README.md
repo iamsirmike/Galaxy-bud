@@ -10,6 +10,11 @@ make here are real device settings and survive reconnects.
 
 Built with SwiftUI + IOBluetooth. No dependencies, no network access, no telemetry.
 
+<p align="center">
+  <img src="docs/menu-light.png" alt="The menu in light mode: battery rings, noise control, equalizer, touch controls" width="320">
+  <img src="docs/menu-dark.png" alt="The menu in dark mode: battery rings, noise control, equalizer, touch controls" width="320">
+</p>
+
 ## Features
 
 - **Battery** for the left bud, right bud and the case, with charging and in-ear/in-case state.
@@ -108,6 +113,8 @@ screenshot including Liquid Glass, it puts a real window on screen and uses `scr
 ```bash
 .build/arm64-apple-macosx/release/GalaxyBuds --live-snapshot /tmp/menu.png --dark
 ```
+
+The two screenshots at the top of this README were made that way.
 
 ### Reverse-engineering new commands
 
