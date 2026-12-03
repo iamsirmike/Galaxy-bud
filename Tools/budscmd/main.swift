@@ -1,15 +1,20 @@
 // Protocol test tool: sends raw commands to the buds and prints every reply.
 // Build: swiftc -O -o build/budscmd Tools/budscmd/main.swift Sources/GalaxyBuds/Protocol.swift -framework IOBluetooth
-// Usage: build/budscmd [--address AA-BB-..] <id>[:<hex payload>] ...   e.g. 87:01 7a:00
+// Usage: build/budscmd --address AA-BB-CC-DD-EE-FF [-q] <id>[:<hex payload>] ...   e.g. 87:01 7a:00
 // Prints the extended status before and after so changed bytes can be compared.
 
 import Foundation
 import IOBluetooth
 
 var args = Array(CommandLine.arguments.dropFirst())
-var address = "28-3D-C2-2E-18-78"
 let quiet = args.contains("-q"); args.removeAll { $0 == "-q" }
-if args.first == "--address", args.count > 1 { address = args[1]; args.removeFirst(2) }
+guard args.first == "--address", args.count > 1 else {
+    print("Usage: budscmd --address AA-BB-CC-DD-EE-FF [-q] <id>[:<hex payload>] ...")
+    print("Find the address in System Settings > Bluetooth > the buds' info panel.")
+    exit(1)
+}
+let address = args[1]
+args.removeFirst(2)
 
 func hex(_ bytes: [UInt8]) -> String { bytes.map { String(format: "%02X", $0) }.joined(separator: " ") }
 

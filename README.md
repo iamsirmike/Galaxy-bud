@@ -123,13 +123,13 @@ diffs the extended status so you can see which byte a command moved:
 
 ```bash
 swiftc -O -o build/budscmd Tools/budscmd/main.swift Sources/GalaxyBuds/Protocol.swift -framework IOBluetooth
-build/budscmd --address 28-3D-C2-2E-18-78 86:03 7a:00
+build/budscmd --address AA-BB-CC-DD-EE-FF 86:03 7a:00
 ```
 
 Arguments are `<id>[:<hex payload>]` with everything in hex — above: EQ preset 3, then Voice
-Detect off. Note the default Bluetooth address in `budscmd` and `probe.swift` is hardcoded to the
-development device; pass `--address` (or an argument to `probe.swift`) for yours. Find it in
-System Settings → Bluetooth → the buds' info panel.
+Detect off. Both `budscmd` and `probe.swift` require your buds' Bluetooth address and have no
+default: pass `--address` to `budscmd`, or give `probe.swift` the address as its only argument.
+Find it in System Settings → Bluetooth → the buds' info panel.
 
 ### Running a debug build
 

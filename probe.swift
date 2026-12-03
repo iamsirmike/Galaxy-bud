@@ -1,12 +1,16 @@
 // Galaxy Buds2 Pro probe: open the Samsung RFCOMM channel and read battery status.
 // Protocol details ported from GalaxyBudsClient (github.com/timschneeb/GalaxyBudsClient).
 //
-// Usage: swift probe.swift [bluetooth-address]
+// Usage: swift probe.swift <bluetooth-address>   e.g. swift probe.swift AA-BB-CC-DD-EE-FF
 
 import Foundation
 import IOBluetooth
 
-let address = CommandLine.arguments.dropFirst().first ?? "28-3D-C2-2E-18-78"
+guard let address = CommandLine.arguments.dropFirst().first else {
+    print("Usage: swift probe.swift <bluetooth-address>")
+    print("Find the address in System Settings > Bluetooth > the buds' info panel.")
+    exit(1)
+}
 
 // Buds+ and later expose the control protocol under this SPP service UUID.
 let sppUUID: [UInt8] = [0x2e, 0x73, 0xa4, 0xad, 0x33, 0x2d, 0x41, 0xfc,
